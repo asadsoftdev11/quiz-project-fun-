@@ -1,0 +1,98 @@
+body {
+  background-color: rgb(13, 114, 79);
+  color:#e0fff4;
+  font-size: 20px;
+  margin: 0;
+  min-height: 100vh;
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url("chessbackground.jpeg"), 
+    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("darkwallpaper.jpg");
+  background-size: 100% auto, 100% auto, cover, cover;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position: top center, top center, center center, center center;
+  background-attachment: scroll, scroll, fixed, fixed;
+  text-align: center;
+}
+
+.guidence {
+  color: rgb(168, 255, 127);
+}
+
+h3 {
+  color: #1af3f3;
+}
+
+.topHeading {
+  color: rgb(233, 187, 103);
+  text-align: center;
+}
+.cheatingHeading {
+  color: red;
+  text-align: center;
+  margin-bottom: 50px;
+}
+.instructions {
+  color: rgb(250, 235, 99);
+}
+.submit {
+  background-color: #4caf50;
+  color: white;
+  font-size: 18px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  display: block;
+  margin: 20px auto;
+  text-align: center;
+  margin-top: 150px;
+  margin-bottom: 50px;
+}
+hr {
+  margin-top: 50px;
+  margin-bottom: 30px;
+  background-color: #4caf50;
+  height: 3px;
+  border: none;
+  border-radius: 5px;
+  width: 60%;
+}
+
+.goodLuck {
+  display: block;
+  width: 50%;
+  margin: 0 auto 120px auto;
+  font-size: 30px;
+  text-align: center;
+  color: #ffdc00;
+  white-space: nowrap;
+  overflow: hidden;
+  direction: "left";
+  background-color: transparent;
+  padding: 10px 0;
+}
+
+.goodLuck p {
+  margin: 0;
+  padding: 0 20px;
+}
+
+.submit:hover {
+  background-color: #9b624c;
+}
+
+.submit:active {
+  background-color: #387a3b;
+}
+
+#riddleAnswer {
+  width: 30%;
+  height: 30px;
+  border: none;
+  border-bottom: 2px solid #da7373;
+  font-size: 20px;
+  text-align: center;
+  background: transparent;
+  outline: none;
+  color: beige;
+}

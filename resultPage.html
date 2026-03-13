@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results</title>
+    <style>
+        body {
+            background-color: rgb(13, 114, 79);
+            color: rgb(232, 236, 175);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("resultimage.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            height: 100vh;
+            margin: 0;
+            margin-top: 150px;
+        }
+
+        .score {
+            font-size: 50px;
+            font-weight: bold;
+        }
+
+        .message {
+            margin-top: 100px;
+            font-size: 30px;
+            font-weight: bold;
+            color: yellow;
+        }
+
+        .wrongList {
+            margin-top: 50px;
+            text-align: left;
+            display: inline-block;
+            color: red;
+            font-size: 22px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Quiz Results</h1>
+
+    <div id="result" class="score"> <!-- Score will display here automatically --> </div>
+    <div id="message" class="message"> <!-- Success or failure message will be displayed here --> </div>
+    <div id="wrongSection"></div>
+
+    <script>
+        const score = sessionStorage.getItem("score");
+        const wrongAnswers = JSON.parse(sessionStorage.getItem("wrongAnswers") || "[]");
+
+        if (score !== null) {
+            document.getElementById("result").innerText = `Your Score: ${score}/15`;
+            //Message
+            const messageElement = document.getElementById("message");
+
+            if (score >= 8) {
+                messageElement.innerText = "Waooww! Great job! 😍😍, you will get chocolate haha😂";
+            }
+            else if (score <= 4) {
+                messageElement.innerText = "Oh no! Try again 😓";
+            }
+            else {
+                messageElement.innerText = "Good but try again one more time😊";
+            }
+
+            //wrong option:
+            if (wrongAnswers.length > 0) {
+                const wrongSection = document.getElementById("wrongSection");
+                wrongSection.innerHTML = "<h2 style='color:yellow; margin-top:60px;'>Wrong Answers:</h2><ul class='wrongList'>";
+                wrongAnswers.forEach(mistake => {
+                wrongSection.innerHTML += `<li>${mistake}</li>`;
+                });
+
+                wrongSection.innerHTML += "</ul>";
+            }
+        } else {
+            document.getElementById("result").innerText = "Score not available😴.";
+        }
+    </script>
+</body>
+
+</html>
